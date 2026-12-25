@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>사주팔자 만세력 (공개용)</title>
+<style>
+/*
+  시각 콘셉트 후보 3가지:
+  1. 먹과 주사 인장(朱砂印章)을 찍은 옛 족보·만세력 서책 (한지, 먹색, 주홍 낙관, 놋쇠 괘선)
+  2. 놋쇠 나침반(패철) 판 (어두운 원형 눈금, 각인 숫자, 붉은 자침)
+  3. 청자 도자기 명패 (비취빛 유약, 백토 상감 문양)
+
+  선택: 1번 — 옛 만세력 서책.
+  누구나 편하게 보실 '사주팔자'의 격과 편안한 가독성에 가장 잘 어울립니다.
+  바탕은 누런 한지(#efe8d8, 다크모드 먹빛 서재 #171d1b),
+  글씨는 깊은 송연먹(#1f2421 / #ebe5d5),
+  강조는 주홍 낙관(#b83227)과 가는 놋쇠 괘선(#b59d6b)으로 정돈합니다.
+*/
+:root {
+  --bg: #efe8d8;
+  --paper: #f7f2e7;
+  --paper-soft: #eae1cd;
+  --ink: #1f2421;
+  --ink-muted: #5b5e54;
+  --line: #cfc2a6;
+  --brass: #a68b52;
+  --seal: #b83227;
+  --seal-ink: #fdf9f2;
+
+  /* 오행 전통 색 */
+  --wood: #1f6f54;
+  --wood-bg: #e1efe9;
+  --fire: #c43b2b;
+  --fire-bg: #f8e3df;
+  --earth: #a3741e;
+  --earth-bg: #f4ebd4;
+  --metal: #58626c;
+  --metal-bg: #e6eaee;
+  --water: #1e3f66;
+  --water-bg: #dfe7f0;
+
+  --shadow: 0 1px 0 rgba(40,32,16,.08), 0 8px 24px rgba(40,32,16,.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151b19;
+    --paper: #1e2623;
+    --paper-soft: #26302c;
+    --ink: #eee7d6;
+    --ink-muted: #a6a496;
+    --line: #3a423d;
+    --brass: #c0a46b;
+    --seal: #d1483b;
+    --seal-ink: #fffaf4;
+
+    --wood: #58b893;
+    --wood-bg: #1a332a;
+    --fire: #f07665;
+    --fire-bg: #3b221e;
+    --earth: #e3b254;
+    --earth-bg: #352b17;
+    --metal: #b6c2cf;
+    --metal-bg: #262e36;
+    --water: #79a7e0;
+    --water-bg: #1a2a3e;
+
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.page {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 12px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* 서책 상단 제호 */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 4px 2px 12px;
+  border-bottom: 1.5px solid var(--brass);
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.masthead-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.seal-mark {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--seal);
+  border-radius: 6px;
+  color: var(--seal);
+  font-family: "Hahmlet", serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  letter-spacing: -1px;
+  background: rgba(184,50,39,.05);
+}
+h1 {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: clamp(19px, 5vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.today-pill {
+  flex: 0 0 auto;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-family: "Hahmlet", serif;
+  line-height: 1.3;
+}
+.today-pill strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+@media (max-width: 440px) {
+  .today-pill {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-left: 45px;
+  }
+  .today-pill strong { display: inline; }
+}
+
+/* 반응형 2단 (태블릿/데스크톱) */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+.sidebar, #resultArea {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 820px) {
+  .page { padding: 24px 24px calc(48px + env(safe-area-inset-bottom)); }
+  .layout {
+    grid-template-columns: 310px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .sidebar { position: sticky; top: 16px; }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 13px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  overflow: hidden;
+}
+.sheet + .sheet { margin-top: 14px; }
+
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.sheet-head h2 {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sheet-head .meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 입력 폼 */
+.field { margin-bottom: 11px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+input[type="text"], input[type="number"], select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+                    linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 26px;
+}
+input:focus, select:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 0;
+  border-color: var(--brass);
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.seg button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 4px;
+  transition: background .12s, color .12s;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.check-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--seal);
+  margin: 0;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+.btn-primary {
+  min-height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--seal);
+  color: var(--seal-ink);
+  font-family: "Hahmlet", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform .08s ease, opacity .12s;
+}
+.btn-primary:active { transform: scale(0.98); opacity: .92; }
+.btn-ghost {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--brass);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-ghost:active { background: var(--paper-soft); }
+
+.form-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  min-height: 18px;
+}
+.form-note.error { color: var(--seal); font-weight: 600; }
+
+/* 저장 목록 */
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.saved-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 2px 6px 2px 10px;
+}
+.saved-load {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 0;
+}
+.saved-load strong {
+  display: block;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.saved-load span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.saved-del {
+  min-width: 44px;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.saved-del.confirm {
+  background: var(--seal);
+  color: var(--seal-ink);
+  font-weight: 700;
+  padding: 0 8px;
+}
+.empty-saved {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 6px 0 2px;
+}
+
+/* 인물 요약 헤더 */
+.profile-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.profile-name {
+  font-family: "Hahmlet", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.profile-name span {
+  font-family: "Pretendard", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+.zodiac-tag {
+  font-family: "Hahmlet", serif;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.cal-line {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+/* 만세력 4주 8자 표 */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  border: 1.5px solid var(--brass);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.pillar {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  min-width: 0;
+}
+.pillar + .pillar { border-left: 1px solid var(--line); }
+.pillar.is-day { background: rgba(166,139,82,.08); }
+.p-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+}
+.pillar.is-day .p-head {
+  color: var(--seal);
+}
+.p-sipsin {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 2px;
+  min-height: 26px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p-char {
+  padding: 10px 2px 8px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+  min-width: 0;
+}
+.p-hanja {
+  font-family: "Hahmlet", serif;
+  font-size: clamp(25px, 8.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.p-hangul {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.p-el-tag {
+  font-size: 10.5px;
+  margin-top: 1px;
+  opacity: .85;
+}
+.p-hidden {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  padding: 5px 2px;
+  min-height: 28px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.p-stage {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 2px;
+  min-height: 28px;
+}
+
+.el-wood { color: var(--wood); background: var(--wood-bg); }
+.el-fire { color: var(--fire); background: var(--fire-bg); }
+.el-earth { color: var(--earth); background: var(--earth-bg); }
+.el-metal { color: var(--metal); background: var(--metal-bg); }
+.el-water { color: var(--water); background: var(--water-bg); }
+.el-none { color: var(--ink-muted); background: transparent; }
+
+.jeolgi-note {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 오행 균형 막대 */
+.ohang-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ohang-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.ohang-label {
+  font-family: "Hahmlet", serif;
+  font-weight: 700;
+}
+.ohang-track {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  overflow: hidden;
+}
+.ohang-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .35s ease;
+}
+.fill-wood { background: var(--wood); }
+.fill-fire { background: var(--fire); }
+.fill-earth { background: var(--earth); }
+.fill-metal { background: var(--metal); }
+.fill-water { background: var(--water); }
+.ohang-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.ohang-summary {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 13.5px;
+}
+
+/* 풀이 본문 */
+.reading-block + .reading-block {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.reading-title {
+  font-family: "Hahmlet", serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.reading-text {
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0;
+}
+.trait-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (min-width: 560px) {
+  .trait-grid { grid-template-columns: 1fr 1fr; }
+}
+.trait-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.trait-box strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+/* 대운 2줄 그리드 (5x2) */
+.daeun-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.daeun-card {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 2px;
+  background: var(--bg);
+  min-width: 0;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  min-height: 44px;
+  transition: transform .08s ease, border-color .12s;
+}
+.daeun-card:active { transform: scale(0.96); }
+.daeun-card.current {
+  border: 2px solid var(--seal);
+  background: var(--paper);
+}
+.daeun-card.selected {
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+.daeun-card.current.selected {
+  box-shadow: 0 0 0 2px rgba(184,50,39,.25);
+}
+.daeun-detail {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.daeun-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.daeun-detail-title {
+  font-family: "Hahmlet", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.daeun-detail-meta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.d-age {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.daeun-card.current .d-age { color: var(--seal); }
+.d-gz {
+  font-family: "Hahmlet", serif;
+  font-size: clamp(16px, 4.6vw, 20px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 3px 0 1px;
+}
+.d-kr { font-size: 11.5px; font-weight: 600; }
+.d-sip { font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 세운 */
+.seun-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .seun-grid { grid-template-columns: 1fr 1fr; }
+}
+.seun-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 13px;
+  background: var(--bg);
+  min-width: 0;
+}
+.seun-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+}
+.seun-year {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.seun-gz {
+  font-family: "Hahmlet", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.seun-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.seun-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.seun-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.seun-tip {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.toggle-inline {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 30px;
+}
+.toggle-inline.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+@media (min-width: 560px) {
+  .theme-grid { grid-template-columns: 1fr 1fr; }
+}
+.theme-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 13px;
+  background: var(--bg);
+  min-width: 0;
+}
+.theme-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.theme-title {
+  font-family: "Hahmlet", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.theme-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--seal);
+  white-space: nowrap;
+}
+.theme-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* 월별 운세 */
+.month-tabs {
+  display: inline-grid;
+  grid-auto-flow: column;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.month-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  min-height: 30px;
+  cursor: pointer;
+}
+.month-tabs button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.month-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .month-list { grid-template-columns: 1fr 1fr; }
+}
+.month-item {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  background: var(--bg);
+  min-width: 0;
+}
+.month-item.is-now {
+  border: 2px solid var(--seal);
+  background: var(--paper);
+}
+.month-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.month-label {
+  font-family: "Hahmlet", serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.month-icons {
+  font-family: "Pretendard", sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.month-legend {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 9px;
+}
+.month-gz {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.month-desc {
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 18px;
+}
+
+@media (max-width: 390px) {
+  .p-hanja { font-size: 31px; }
+  .seun-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="masthead-title">
+      <div class="seal-mark" aria-hidden="true">命理</div>
+      <div>
+        <h1>사주팔자 만세력</h1>
+        <div class="subtitle">생년월일을 넣고 사주 보기를 눌러 보세요</div>
+      </div>
+    </div>
+    <div class="today-pill" id="todayPill"></div>
+  </header>
+
+  <div class="layout">
+    <!-- 입력 · 저장함 -->
+    <aside class="sidebar">
+      <section class="sheet">
+        <div class="sheet-head">
+          <h2>생년월일 입력</h2>
+          <span class="meta">1900~2099</span>
+        </div>
+
+        <div class="field">
+          <label for="nameInput">이름 / 별칭</label>
+          <input type="text" id="nameInput" maxlength="20" placeholder="예: 홍길동" value="예시">
+        </div>
+
+        <div class="field">
+          <label>달력 구분</label>
+          <div class="seg" role="group" aria-label="달력 구분">
+            <button type="button" data-cal="solar" class="active">양력</button>
+            <button type="button" data-cal="lunar">음력</button>
+            <button type="button" data-cal="lunar_leap">윤달</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>생년월일</label>
+          <div class="date-row">
+            <input type="number" id="yearInput" min="1900" max="2099" inputmode="numeric" aria-label="연도" value="1990">
+            <select id="monthInput" aria-label="월"></select>
+            <select id="dayInput" aria-label="일"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hourInput">태어난 시간</label>
+          <select id="hourInput"></select>
+        </div>
+
+        <label class="check-row" id="solarCorrRow">
+          <input type="checkbox" id="solarCorrInput" checked>
+          <span>한국 경도 보정 (-30분 진태양시 기준)</span>
+        </label>
+
+        <div class="field" style="margin-top:8px;">
+          <label>성별 (대운 순·역행)</label>
+          <div class="seg" role="group" aria-label="성별">
+            <button type="button" data-gender="M" class="active">남성</button>
+            <button type="button" data-gender="F">여성</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="calcBtn">사주 보기</button>
+          <button type="button" class="btn-ghost" id="saveBtn">저장</button>
+        </div>
+        <div class="form-note" id="formNote"></div>
+      </section>
+
+      <section class="sheet">
+        <div class="sheet-head">
+          <h2>저장된 사주</h2>
+          <span class="meta" id="savedCount">0명</span>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+    </aside>
+
+    <!-- 결과 -->
+    <main id="resultArea">
+      <section class="sheet" id="pillarSheet"></section>
+      <section class="sheet" id="ohangSheet"></section>
+      <section class="sheet" id="readingSheet"></section>
+      <section class="sheet" id="themeSheet"></section>
+      <section class="sheet" id="daeunSheet"></section>
+      <section class="sheet" id="seunSheet"></section>
+      <section class="sheet" id="monthSheet"></section>
+    </main>
+  </div>
+
+  <p class="footer-note">※ 본 만세력은 천문 공식(절입시각·합삭) 기반 계산이며, 명리 풀이는 참고용입니다.</p>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ── 기본 명리 상수 ── */
+  const STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
+  const STEMS_H = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  const STEM_EL = [0,0,1,1,2,2,3,3,4,4]; // 0목 1화 2토 3금 4수
+  const STEM_YIN = [0,1,0,1,0,1,0,1,0,1]; // 0양 1음
+
+  const BRANCHES = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  const BRANCHES_H = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  const BRANCH_EL = [4,2,0,0,2,1,1,2,3,3,2,4];
+  const BRANCH_YIN = [1,1,0,1,0,0,1,1,0,1,0,0]; // 지장간 체용 일반 기준(시중 만세력)
+  const ZODIAC = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+
+  const EL_NAME = ["목","화","토","금","수"];
+  const EL_HANJA = ["木","火","土","金","水"];
+  const EL_CLASS = ["wood","fire","earth","metal","water"];
+
+  // 지장간 (초기, 중기, 본기) 천간 인덱스
+  const HIDDEN = [
+    [9],          // 子: 계
+    [9,7,5],      // 丑: 계신기
+    [4,2,0],      // 寅: 무병갑
+    [1],          // 卯: 을
+    [1,9,4],      // 辰: 을계무
+    [4,6,2],      // 巳: 무경병
+    [2,5,3],      // 午: 병기정
+    [3,1,5],      // 未: 정을기
+    [4,8,6],      // 申: 무임경
+    [7],          // 酉: 신
+    [7,3,4],      // 戌: 신정무
+    [4,0,8]       // 亥: 무갑임
+  ];
+
+  // 지장간 가중치 (초기·중기·본기 합 10 기준 근사)
+  const HIDDEN_W = [
+    [1.0],
+    [0.3,0.1,0.6],
+    [0.23,0.23,0.54],
+    [1.0],
+    [0.3,0.1,0.6],
+    [0.23,0.23,0.54],
+    [0.33,0.3,0.37],
+    [0.3,0.1,0.6],
+    [0.23,0.23,0.54],
+    [1.0],
+    [0.3,0.1,0.6],
+    [0.23,0.23,0.54]
+  ];
+
+  // 십이운성
+  const STAGES = ["장생","목욕","관대","건록","제왕","쇠","병","사","묘","절","태","양"];
+  const STAGE_START = [11,6,2,9,2,9,5,0,8,3]; // 각 일간의 장생 지지 인덱스
+
+  // 시진 목록
+  const HOUR_OPTIONS = [
+    { val: -1, label: "시간 모름" },
+    { val: 0,  label: "자시 (23:30~01:29)", branch: 0, midH: 0, midM: 30 },
+    { val: 1,  label: "축시 (01:30~03:29)", branch: 1, midH: 2, midM: 30 },
+    { val: 2,  label: "인시 (03:30~05:29)", branch: 2, midH: 4, midM: 30 },
+    { val: 3,  label: "묘시 (05:30~07:29)", branch: 3, midH: 6, midM: 30 },
+    { val: 4,  label: "진시 (07:30~09:29)", branch: 4, midH: 8, midM: 30 },
+    { val: 5,  label: "사시 (09:30~11:29)", branch: 5, midH: 10, midM: 30 },
+    { val: 6,  label: "오시 (11:30~13:29)", branch: 6, midH: 12, midM: 30 },
+    { val: 7,  label: "미시 (13:30~15:29)", branch: 7, midH: 14, midM: 30 },
+    { val: 8,  label: "신시 (15:30~17:29)", branch: 8, midH: 16, midM: 30 },
+    { val: 9,  label: "유시 (17:30~19:29)", branch: 9, midH: 18, midM: 30 },
+    { val: 10, label: "술시 (19:30~21:29)", branch: 10, midH: 20, midM: 30 },
+    { val: 11, label: "해시 (21:30~23:29)", branch: 11, midH: 22, midM: 30 }
+  ];
+
+  // 천문 기반 12절(節)
+  const JEOL_DEG = [
+    { deg: 315, name: "입춘", monthBranch: 2 },
+    { deg: 345, name: "경칩", monthBranch: 3 },
+    { deg: 15,  name: "청명", monthBranch: 4 },
+    { deg: 45,  name: "입하", monthBranch: 5 },
+    { deg: 75,  name: "망종", monthBranch: 6 },
+    { deg: 105, name: "소서", monthBranch: 7 },
+    { deg: 135, name: "입추", monthBranch: 8 },
+    { deg: 165, name: "백로", monthBranch: 9 },
+    { deg: 195, name: "한로", monthBranch: 10 },
+    { deg: 225, name: "입동", monthBranch: 11 },
+    { deg: 255, name: "대설", monthBranch: 0 },
+    { deg: 285, name: "소한", monthBranch: 1 }
+  ];
+
+  // 10 일간 상세 풀이
+  const DAY_MASTER_INFO = [
+    {
+      title: "갑목(甲木) · 큰 소나무와 대들보",
+      desc: "곧고 당당한 추진력을 타고났습니다. 한 번 뜻을 세우면 쉽게 꺾이지 않고 앞장서 길을 여는 기질이 강합니다. 겉은 단단해 보여도 속은 인정이 많고 체면과 신의를 중요하게 여깁니다.",
+      strength: "리더십, 개척정신, 책임감, 흔들리지 않는 원칙",
+      caution: "고집이 세져 유연함을 잃거나, 혼자 다 짊어지려다 지칠 수 있음",
+      balance: "따뜻한 불(화)의 표현력과 흙(토)의 현실 감각이 더해지면 크게 꽃핍니다."
+    },
+    {
+      title: "을목(乙木) · 바람에도 살아남는 넝쿨과 화초",
+      desc: "부드럽지만 속심은 누구보다 질긴 생명력을 지녔습니다. 환경에 맞춰 유연하게 몸을 낮출 줄 알고, 사람 사이의 미묘한 결을 잘 읽어내어 실속과 조화를 함께 챙깁니다.",
+      strength: "적응력, 섬세한 감각, 끈질긴 생활력, 친화력",
+      caution: "마음을 너무 쓰거나 우유부단해져 결정을 미룰 수 있음",
+      balance: "햇빛 같은 화(火)와 듬직한 수(水)가 만나면 매력이 배가됩니다."
+    },
+    {
+      title: "병화(丙火) · 한낮의 태양",
+      desc: "환하고 따뜻한 에너지로 주변 분위기를 단숨에 밝힙니다. 숨김없이 솔직하고 배포가 커서 사람들이 자연스럽게 모여듭니다. 시작하는 힘과 열정이 남다른 타고난 표현가입니다.",
+      strength: "열정, 낙관성, 명쾌한 판단력, 뛰어난 전달력",
+      caution: "감정이 금방 달아오르고 식거나, 디테일을 놓치고 앞서 나갈 수 있음",
+      balance: "수(水)의 절제력과 금(金)의 마무리 힘이 받쳐 주면 성과가 길게 갑니다."
+    },
+    {
+      title: "정화(丁火) · 어둠을 밝히는 촛불과 등불",
+      desc: "겉으로 요란하지 않지만 속으로 깊고 뜨거운 집중력을 품고 있습니다. 사소한 것도 놓치지 않는 관찰력과 따뜻한 배려가 강점이며, 한 우물을 깊게 파서 내공을 쌓는 타입입니다.",
+      strength: "집중력, 섬세함, 예의 바름, 예술·기획 감각",
+      caution: "생각이 너무 많아 속으로 삭이거나, 예민하게 상처를 오래 기억함",
+      balance: "마른 장작 같은 목(木)의 지원과 토(土)의 안정감이 큰 힘이 됩니다."
+    },
+    {
+      title: "무토(戊土) · 묵직한 큰 산과 제방",
+      desc: "쉽게 흔들리지 않는 포용력과 무게감을 지녔습니다. 주변의 크고 작은 일을 묵묵히 받아들이고 중심을 잡아 주며, 한 번 신뢰를 쌓으면 오래도록 믿고 의지할 수 있는 사람입니다.",
+      strength: "포용력, 신중함, 신용, 듬직한 추진 기반",
+      caution: "반응이 느려 기회를 놓치거나, 답답할 만큼 고지식해질 수 있음",
+      balance: "목(木)으로 숨을 틔우고 수(水)로 윤기를 주면 생기 있게 빛납니다."
+    },
+    {
+      title: "기토(己土) · 만물을 길러 내는 비옥한 논밭",
+      desc: "실속 있고 야무지며 현실 감각이 뛰어납니다. 남을 챙기고 키워 내는 힘이 좋아 주변에서 꼭 필요한 사람으로 자리 잡습니다. 겉치레보다 실제 결과와 안정을 중시합니다.",
+      strength: "현실 감각, 꼼꼼한 관리력, 배려심, 꾸준한 축적",
+      caution: "걱정이 많고 속내를 잘 드러내지 않아 혼자 부담을 키우기 쉬움",
+      balance: "화(火)의 온기와 수(水)의 촉촉함이 조화를 이루면 풍성한 결실을 맺습니다."
+    },
+    {
+      title: "경금(庚金) · 단련되지 않은 원석과 큰 쇠",
+      desc: "결단력과 의리가 뚜렷하고 옳고 그름이 분명합니다. 군더더기 없는 직설적인 화법을 즐기며, 위기 상황에서 오히려 침착하고 강하게 밀어붙이는 돌파력이 있습니다.",
+      strength: "결단력, 의리, 돌파력, 명확한 기준",
+      caution: "말이 다소 날카롭게 들리거나 타협 없이 부딪힐 수 있음",
+      balance: "적당한 화(火)로 다듬고 수(水)로 윤기를 내면 명품 기운이 됩니다."
+    },
+    {
+      title: "신금(辛金) · 잘 세공된 보석과 바늘",
+      desc: "예리한 안목과 깔끔한 완성도를 추구합니다. 자존심과 기준이 높아 아무거나 쉽게 받아들이지 않으며, 자신의 분야에서 세련된 결과물을 만들어 내는 감각이 뛰어납니다.",
+      strength: "분석력, 미적 감각, 정교함, 높은 완성도",
+      caution: "지나친 완벽주의로 피곤해지거나, 남의 말에 쉽게 예민해질 수 있음",
+      balance: "맑은 수(水)가 씻어 주고 따뜻한 화(火)가 비추면 존재감이 선명해집니다."
+    },
+    {
+      title: "임수(壬水) · 도도하게 흐르는 큰 강과 바다",
+      desc: "스케일이 크고 지혜로우며 막힘없이 흘러가는 유연함을 지녔습니다. 한곳에 묶이기보다 넓은 세상을 보려 하고, 위기가 와도 다른 길을 찾아내는 순발력이 좋습니다.",
+      strength: "포용력, 통찰력, 유연한 사고, 큰 흐름을 읽는 눈",
+      caution: "마음이 산만해지거나 방향이 자주 바뀌어 마무리가 약할 수 있음",
+      balance: "든든한 토(土)의 제방과 화(火)의 목표가 있으면 큰 성취를 이룹니다."
+    },
+    {
+      title: "계수(癸水) · 땅을 적시는 단비와 샘물",
+      desc: "부드럽고 총명하며 보이지 않는 곳까지 스며드는 공감 능력이 탁월합니다. 겉으로는 조용해 보여도 속으로는 빠르게 상황을 파악하고 영리하게 대처하는 지혜가 있습니다.",
+      strength: "섬세한 공감, 총명함, 유연한 대처, 깊은 직관",
+      caution: "분위기를 많이 타거나 생각이 깊어져 실행이 늦어질 수 있음",
+      balance: "따뜻한 화(火)로 온도를 높이고 목(木)으로 흐르게 하면 활기가 돕니다."
+    }
+  ];
+
+  // 60갑자 일주 한 줄 키워드
+  const PILLAR60_NOTE = [
+    "갑자: 지혜와 시작의 기운, 총명한 개척가",
+    "을축: 묵묵히 버티며 결실을 맺는 외유내강",
+    "병인: 활력과 명예심이 큰 당당한 리더형",
+    "정묘: 따뜻한 감성과 세련된 언변의 표현가",
+    "무진: 큰 포부와 뚝심으로 판을 키우는 중심형",
+    "기사: 실속과 지혜를 겸비한 야무진 전략가",
+    "경오: 뜨거운 실행력과 자존심이 돋보이는 승부사",
+    "신미: 품위 있는 고집과 섬세한 완성도의 소유자",
+    "임신: 명석한 두뇌와 넓은 시야의 멀티 플레이어",
+    "계유: 깔끔한 분별력과 예리한 직관의 학자형",
+    "갑술: 신념이 뚜렷하고 현실 감각까지 갖춘 원칙가",
+    "을해: 부드러운 처세와 풍성한 인복의 중재자",
+    "병자: 겉은 밝고 속은 치밀한 지혜로운 열정가",
+    "정축: 겉은 차분해도 속은 단단한 노력파 장인",
+    "무인: 책임감과 큰 뜻으로 앞장서는 대장 기질",
+    "기묘: 예민한 촉과 현실적인 수완이 뛰어난 실무형",
+    "경진: 강한 카리스마와 개혁 기질의 돌파가",
+    "신사: 차가운 이성과 뜨거운 열정이 공존하는 완벽주의자",
+    "임오: 감성과 배포가 커서 사람을 끄는 매력형",
+    "계미: 부드러운 미소 속에 강한 뚝심을 품은 외유내강",
+    "갑신: 명석한 판단력과 빠른 결단으로 길을 트는 형",
+    "을유: 단정한 자존심과 똑 부러진 실행력의 소유자",
+    "병술: 호탕한 인정과 의리를 지키는 따뜻한 개성파",
+    "정해: 차분한 지성과 깊은 속정을 지닌 조화로운 형",
+    "무자: 재물 감각과 현실 계산이 정확한 실속파",
+    "기축: 성실한 축적과 흔들리지 않는 기반의 소유자",
+    "경인: 큰 목표를 향해 과감히 치고 나가는 야심가",
+    "신묘: 감각적이고 똑똑한 현실주의 심미가",
+    "임진: 스케일과 배포가 남다른 큰 물의 기운",
+    "계사: 눈치가 빠르고 재치와 실속이 뛰어난 전략가",
+    "갑오: 솔직한 열정과 자유로운 영혼의 표현가",
+    "을미: 끈기 있게 자기를 지켜내는 따뜻한 현실가",
+    "병신: 두뇌 회전이 빠르고 적응력이 뛰어난 활동가",
+    "정유: 섬세한 재주와 깔끔한 일 처리가 돋보이는 재사",
+    "무술: 믿음직한 신의와 묵직한 버팀목 기질",
+    "기해: 속이 넓고 복이 따르며 알찬 내실을 쌓는 형",
+    "경자: 총명한 판단력과 날카로운 직관의 소유자",
+    "신축: 인내심과 정교함으로 큰일을 해내는 대기만성형",
+    "임인: 자유로운 배포와 기획력이 빛나는 개척자",
+    "계묘: 다정한 배려와 센스가 돋보이는 사교형",
+    "갑진: 굽히지 않는 이상과 듬직한 현실력의 조합",
+    "을사: 유연한 처세와 날카로운 안목의 실리파",
+    "병오: 에너지가 넘치고 화끈한 태양 같은 추진력",
+    "정미: 다정함 속에 분명한 주관을 품은 성실가",
+    "무신: 부지런하고 재주가 많아 어디서든 쓰임이 큰 형",
+    "기유: 깔끔한 분별력·현실 감각과 예술·언어 재능이 빛나는 실속형",
+    "경술: 의리와 원칙을 목숨처럼 여기는 강직한 형",
+    "신해: 맑은 총명함과 정갈한 품격을 지닌 지성파",
+    "임자: 깊은 지혜와 강한 주관으로 자기 길을 가는 형",
+    "계축: 조용한 뚝심으로 끝내 이뤄내는 내실파",
+    "갑인: 강한 독립심과 큰 스케일의 개척자",
+    "을묘: 맑은 감성과 부드러운 끈기의 소유자",
+    "병진: 당당한 이상과 넓은 포용력의 리더형",
+    "정사: 집중력과 표현력이 강한 카리스마형",
+    "무오: 뜨거운 의지와 묵직한 존재감의 중심형",
+    "기미: 꼼꼼하고 뚝심 있게 터전을 다지는 실속가",
+    "경신: 거침없는 돌파력과 강인한 결단력의 승부사",
+    "신유: 날카로운 안목과 완벽한 마무리의 전문가형",
+    "임술: 무게감과 넓은 이해심으로 사람을 품는 형",
+    "계해: 지혜가 깊고 포용력이 큰 바다 같은 기운"
+  ];
+
+  const SIPSIN_SHORT = {
+    "비견":"독립·동료", "겁재":"경쟁·추진",
+    "식신":"재능·복록", "상관":"표현·개혁",
+    "편재":"활동·재물", "정재":"성실·안정",
+    "편관":"카리스마·책임", "정관":"명예·원칙",
+    "편인":"통찰·개성", "정인":"학문·지원"
+  };
+
+  /* ── 천문 계산 (Meeus) ── */
+  const RAD = Math.PI / 180;
+  function jdFromUTC(y, m, d, h = 0, mi = 0) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    const df = (h + mi / 60) / 24;
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + df + B - 1524.5;
+  }
+  function utcFromJD(jd) {
+    const Z = Math.floor(jd + 0.5);
+    const F = (jd + 0.5) - Z;
+    let A = Z;
+    if (Z >= 2299161) {
+      const alpha = Math.floor((Z - 1867216.25) / 36524.25);
+      A = Z + 1 + alpha - Math.floor(alpha / 4);
+    }
+    const B = A + 1524;
+    const C = Math.floor((B - 122.1) / 365.25);
+    const D = Math.floor(365.25 * C);
+    const E = Math.floor((B - D) / 30.6001);
+    const day = B - D - Math.floor(30.6001 * E) + F;
+    const m = E < 14 ? E - 1 : E - 13;
+    const y = m > 2 ? C - 4716 : C - 4715;
+    const d = Math.floor(day);
+    const remH = (day - d) * 24;
+    const h = Math.floor(remH);
+    const mi = Math.round((remH - h) * 60);
+    return new Date(Date.UTC(y, m - 1, d, h, mi));
+  }
+  function kstDateFromJD(jd) {
+    return new Date(utcFromJD(jd).getTime() + 9 * 3600000);
+  }
+  function fmtKST(jd) {
+    const d = kstDateFromJD(jd);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+  }
+  function norm360(x) { return ((x % 360) + 360) % 360; }
+
+  function solarLon(jd) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+    const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * RAD;
+    const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+            + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+            + 0.000289 * Math.sin(3 * M);
+    const om = (125.04 - 1934.136 * T) * RAD;
+    return norm360(L0 + C - 0.00569 - 0.00478 * Math.sin(om));
+  }
+
+  function findSolarTermJD(year, targetDeg) {
+    const mEst = Math.floor(norm360(targetDeg - 285) / 30) + 1;
+    let jd = jdFromUTC(year, mEst, 15, 0, 0);
+    for (let i = 0; i < 12; i++) {
+      const diff = norm360(targetDeg - solarLon(jd) + 180) - 180;
+      jd += diff / 0.98564736;
+    }
+    return jd;
+  }
+
+  // 합삭 (New Moon JD, Meeus Ch.49 근사)
+  function newMoonJD(k) {
+    const T = k / 1236.85;
+    const T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+    let JDE = 2451550.09766 + 29.530588861 * k
+            + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
+    const E = 1 - 0.002516 * T - 0.0000074 * T2;
+    const M = norm360(2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * RAD;
+    const Mp = norm360(201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * RAD;
+    const F = norm360(160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * RAD;
+    const Om = norm360(124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * RAD;
+    const corr = -0.40720 * Math.sin(Mp) + 0.17241 * E * Math.sin(M)
+               + 0.01608 * Math.sin(2 * Mp) + 0.01039 * Math.sin(2 * F)
+               + 0.00739 * E * Math.sin(Mp - M) - 0.00514 * E * Math.sin(Mp + M)
+               + 0.00208 * E * E * Math.sin(2 * M) - 0.00111 * Math.sin(Mp - 2 * F)
+               - 0.00057 * Math.sin(Mp + 2 * F) + 0.00056 * E * Math.sin(2 * Mp + M)
+               - 0.00042 * Math.sin(3 * Mp) + 0.00042 * E * Math.sin(M + 2 * F)
+               + 0.00038 * E * Math.sin(M - 2 * F) - 0.00024 * E * Math.sin(2 * Mp - M)
+               - 0.00017 * Math.sin(Om) - 0.00007 * Math.sin(Mp + 2 * M);
+    return JDE + corr;
+  }
+
+  // KST 기준 자정 날짜 번호 (JD + 9h/24 -> 정수일)
+  function kstDayNum(jdUTC) {
+    return Math.floor(jdUTC + 0.5 + 9 / 24);
+  }
+  function kstDayFromYMD(y, m, d) {
+    return Math.floor(jdFromUTC(y, m, d, 0, 0) + 0.5);
+  }
+  function ymdFromKstDay(dayNum) {
+    const dt = utcFromJD(dayNum - 0.5);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  function hasMajorSolarTerm(d1, d2) {
+    // 구간 [d1, d2) KST 자정 사이에 중기(30도 배수) 포함 여부
+    const jd1 = d1 - 0.5 - 9 / 24;
+    const jd2 = d2 - 0.5 - 9 / 24;
+    const l1 = Math.floor(solarLon(jd1) / 30);
+    const l2 = Math.floor(solarLon(jd2) / 30);
+    return l1 !== l2;
+  }
+
+  function getDongjiMonthStart(year) {
+    // 해당 양력 해의 동지(270도)가 속하는 음력 11월 초하루(KST dayNum)
+    const djJD = findSolarTermJD(year, 270);
+    const djDay = kstDayNum(djJD);
+    const kEst = Math.round((year + 0.95 - 2000) * 12.3685);
+    for (let k = kEst - 3; k <= kEst + 3; k++) {
+      const s1 = kstDayNum(newMoonJD(k));
+      const s2 = kstDayNum(newMoonJD(k + 1));
+      if (s1 <= djDay && djDay < s2) return { k, startDay: s1 };
+    }
+    return { k: kEst, startDay: kstDayNum(newMoonJD(kEst)) };
+  }
+
+  function buildLunarYearMonths(lYear) {
+    // lYear-1년 동지달(11월) ~ lYear년 동지달(11월) 사이 월 목록
+    const a = getDongjiMonthStart(lYear - 1);
+    const b = getDongjiMonthStart(lYear);
+    const months = [];
+    const total = b.k - a.k; // 12 또는 13
+    const hasLeap = total === 13;
+    let leapAssigned = false;
+    let curMonth = 11;
+    let curYear = lYear - 1;
+    for (let i = 0; i <= total; i++) {
+      const s1 = kstDayNum(newMoonJD(a.k + i));
+      const s2 = kstDayNum(newMoonJD(a.k + i + 1));
+      let isLeap = false;
+      if (i > 0) {
+        if (hasLeap && !leapAssigned && !hasMajorSolarTerm(s1, s2)) {
+          isLeap = true;
+          leapAssigned = true;
+        } else {
+          curMonth++;
+          if (curMonth > 12) { curMonth = 1; curYear++; }
+        }
+      }
+      months.push({ y: curYear, m: curMonth, isLeap, startDay: s1, endDay: s2, days: s2 - s1 });
+    }
+    return months;
+  }
+
+  function solarToLunar(y, m, d) {
+    const day = kstDayFromYMD(y, m, d);
+    for (const ly of [y, y + 1, y - 1]) {
+      const list = buildLunarYearMonths(ly);
+      for (const mo of list) {
+        if (mo.startDay <= day && day < mo.endDay) {
+          return { y: mo.y, m: mo.m, d: day - mo.startDay + 1, isLeap: mo.isLeap };
+        }
+      }
+    }
+    return { y, m, d, isLeap: false };
+  }
+
+  function lunarToSolar(ly, lm, ld, wantLeap) {
+    const list = buildLunarYearMonths(ly);
+    let target = list.find(mo => mo.y === ly && mo.m === lm && mo.isLeap === !!wantLeap);
+    if (!target && wantLeap) return null; // 해당 연도에 그 윤달 없음
+    if (!target) target = list.find(mo => mo.y === ly && mo.m === lm && !mo.isLeap);
+    if (!target) return null;
+    if (ld < 1 || ld > target.days) return null;
+    return ymdFromKstDay(target.startDay + ld - 1);
+  }
+
+  /* ── 사주팔자 계산 ── */
+  function getSipsin(dayStem, otherStem) {
+    const dEl = STEM_EL[dayStem], oEl = STEM_EL[otherStem];
+    const sameYin = STEM_YIN[dayStem] === STEM_YIN[otherStem];
+    const diff = (oEl - dEl + 5) % 5;
+    if (diff === 0) return sameYin ? "비견" : "겁재";
+    if (diff === 1) return sameYin ? "식신" : "상관";
+    if (diff === 2) return sameYin ? "편재" : "정재";
+    if (diff === 3) return sameYin ? "편관" : "정관";
+    return sameYin ? "편인" : "정인";
+  }
+
+  function getStage(dayStem, branch) {
+    const start = STAGE_START[dayStem];
+    const forward = STEM_YIN[dayStem] === 0;
+    const idx = forward ? (branch - start + 12) % 12 : (start - branch + 12) % 12;
+    return STAGES[idx];
+  }
+
+  function getYearGanzhiIdx(year) {
+    return ((year - 4) % 60 + 60) % 60;
+  }
+
+  function getDayGanzhiIdx(y, m, d) {
+    // Anchor: 1900-01-01 = 갑술(10)
+    const diff = kstDayFromYMD(y, m, d) - kstDayFromYMD(1900, 1, 1);
+    return ((10 + diff) % 60 + 60) % 60;
+  }
+
+  function calcSaju(input) {
+    let sy = input.y, sm = input.m, sd = input.d;
+    let lunarInfo = null;
+
+    if (input.cal !== "solar") {
+      const wantLeap = input.cal === "lunar_leap";
+      const conv = lunarToSolar(input.y, input.m, input.d, wantLeap);
+      if (!conv) return { error: wantLeap ? `${input.y}년에는 윤${input.m}월이 없거나 일자가 맞지 않아요.` : "입력하신 음력 날짜가 맞지 않아요." };
+      sy = conv.y; sm = conv.m; sd = conv.d;
+      lunarInfo = { y: input.y, m: input.m, d: input.d, isLeap: wantLeap };
+    } else {
+      lunarInfo = solarToLunar(sy, sm, sd);
+    }
+
+    const hourObj = HOUR_OPTIONS.find(o => o.val === input.hourVal) || HOUR_OPTIONS[0];
+    const hasHour = hourObj.val >= 0;
+    let birthH = hasHour ? hourObj.midH : 12;
+    let birthM = hasHour ? hourObj.midM : 0;
+
+    // 한국 표준시 -> UTC JD
+    let utcJD = jdFromUTC(sy, sm, sd, birthH, birthM) - 9 / 24;
+    let effectiveDayY = sy, effectiveDayM = sm, effectiveDayD = sd;
+    let effectiveBranch = hasHour ? hourObj.branch : -1;
+
+    if (hasHour && input.solarCorr) {
+      // -30분 보정 적용 시 자시 경계(23:30) 확인: 시진 라벨 자체가 이미 보정 기준(23:30~01:29)임
+      // 여기서는 절입 시각 비교용 UTC JD만 정확히 30분 앞당김
+      utcJD -= 30 / 1440;
+    }
+
+    // 년주 (입춘 315° 기준)
+    const ipchunJD = findSolarTermJD(sy, 315);
+    const sajuYear = utcJD < ipchunJD ? sy - 1 : sy;
+    const yearIdx = getYearGanzhiIdx(sajuYear);
+    const yStem = yearIdx % 10, yBranch = yearIdx % 12;
+
+    // 월주 (12절기 중 직전 절기 찾기)
+    const termList = [];
+    for (const yr of [sy - 1, sy, sy + 1]) {
+      for (const jt of JEOL_DEG) {
+        termList.push({ ...jt, jd: findSolarTermJD(yr, jt.deg) });
+      }
+    }
+    termList.sort((a, b) => a.jd - b.jd);
+    let prevTerm = termList[0], nextTerm = termList[termList.length - 1];
+    for (let i = 0; i < termList.length; i++) {
+      if (termList[i].jd <= utcJD) prevTerm = termList[i];
+      if (termList[i].jd > utcJD) { nextTerm = termList[i]; break; }
+    }
+    const mBranch = prevTerm.monthBranch;
+    const mOffset = (mBranch - 2 + 12) % 12; // 인월=0
+    const mStemBase = ((yStem % 5) * 2 + 2) % 10; // 오호둔
+    const mStem = (mStemBase + mOffset) % 10;
+
+    // 일주
+    const dayIdx = getDayGanzhiIdx(effectiveDayY, effectiveDayM, effectiveDayD);
+    const dStem = dayIdx % 10, dBranch = dayIdx % 12;
+
+    // 시주 (오서둔)
+    let hStem = -1, hBranch = -1;
+    if (hasHour) {
+      hBranch = effectiveBranch;
+      const hStemBase = ((dStem % 5) * 2) % 10;
+      hStem = (hStemBase + hBranch) % 10;
+    }
+
+    // 대운 순/역행 (양남·음녀 순행, 음남·양녀 역행)
+    const isYangYear = STEM_YIN[yStem] === 0;
+    const forward = (isYangYear && input.gender === "M") || (!isYangYear && input.gender === "F");
+    const distDays = forward ? (nextTerm.jd - utcJD) : (utcJD - prevTerm.jd);
+    let daeunStartAge = Math.round(distDays / 3);
+    if (daeunStartAge < 1) daeunStartAge = 1;
+    if (daeunStartAge > 10) daeunStartAge = 10;
+
+    const daeun = [];
+    for (let i = 1; i <= 10; i++) {
+      const step = forward ? i : -i;
+      const ds = ((mStem + step) % 10 + 10) % 10;
+      const db = ((mBranch + step) % 12 + 12) % 12;
+      const age = daeunStartAge + (i - 1) * 10;
+      daeun.push({
+        age,
+        endAge: age + 9,
+        year: sy + age,
+        stem: ds,
+        branch: db
+      });
+    }
+
+    return {
+      input,
+      solar: { y: sy, m: sm, d: sd },
+      lunar: lunarInfo,
+      sajuYear,
+      year: { stem: yStem, branch: yBranch },
+      month: { stem: mStem, branch: mBranch },
+      day: { stem: dStem, branch: dBranch, idx: dayIdx },
+      hour: hasHour ? { stem: hStem, branch: hBranch } : null,
+      prevTerm,
+      nextTerm,
+      forward,
+      daeunStartAge,
+      daeun
+    };
+  }
+
+  /* ── 상태 & 저장함 (localStorage 키 단위 저장) ── */
+  const STORE_PREFIX = "saju_entry_";
+  const LAST_KEY = "saju_last_input";
+  let curCal = "solar";
+  let curGender = "M";
+  let useWeighted = false;
+  let lastResult = null;
+  let pendingDeleteKey = null;
+
+  const $ = id => document.getElementById(id);
+
+  function initSelects() {
+    const mSel = $("monthInput"), dSel = $("dayInput"), hSel = $("hourInput");
+    mSel.innerHTML = "";
+    for (let i = 1; i <= 12; i++) {
+      const o = document.createElement("option");
+      o.value = i; o.textContent = `${i}월`;
+      mSel.appendChild(o);
+    }
+    dSel.innerHTML = "";
+    for (let i = 1; i <= 31; i++) {
+      const o = document.createElement("option");
+      o.value = i; o.textContent = `${i}일`;
+      dSel.appendChild(o);
+    }
+    hSel.innerHTML = "";
+    HOUR_OPTIONS.forEach(h => {
+      const o = document.createElement("option");
+      o.value = h.val; o.textContent = h.label;
+      hSel.appendChild(o);
+    });
+  }
+
+  function renderTodayPill() {
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    const dIdx = getDayGanzhiIdx(y, m, d);
+    const yIdx = getYearGanzhiIdx(utcNowYearSaju(now));
+    $("todayPill").innerHTML = `오늘 ${y}.${m}.${d}<strong>${STEMS_H[yIdx%10]}${BRANCHES_H[yIdx%12]}년 · ${STEMS[dIdx%10]}${BRANCHES[dIdx%12]}일</strong>`;
+  }
+  function utcNowYearSaju(now) {
+    const jd = jdFromUTC(now.getUTCFullYear(), now.getUTCMonth()+1, now.getUTCDate(), now.getUTCHours(), now.getUTCMinutes());
+    return jd < findSolarTermJD(now.getFullYear(), 315) ? now.getFullYear() - 1 : now.getFullYear();
+  }
+
+  function setCal(cal) {
+    curCal = cal;
+    document.querySelectorAll("[data-cal]").forEach(b => b.classList.toggle("active", b.dataset.cal === cal));
+  }
+  function setGender(g) {
+    curGender = g;
+    document.querySelectorAll("[data-gender]").forEach(b => b.classList.toggle("active", b.dataset.gender === g));
+  }
+
+  function readInput() {
+    const name = ($("nameInput").value || "").trim() || "이름 없음";
+    const y = parseInt($("yearInput").value, 10);
+    const m = parseInt($("monthInput").value, 10);
+    const d = parseInt($("dayInput").value, 10);
+    const hourVal = parseInt($("hourInput").value, 10);
+    const solarCorr = $("solarCorrInput").checked;
+    if (!y || y < 1900 || y > 2099) return { error: "연도는 1900~2099 사이로 입력해 주세요." };
+    if (curCal === "solar") {
+      const test = new Date(y, m - 1, d);
+      if (test.getFullYear() !== y || test.getMonth() !== m - 1 || test.getDate() !== d) {
+        return { error: "입력하신 양력 날짜가 존재하지 않아요." };
+      }
+    }
+    return { name, cal: curCal, y, m, d, hourVal, solarCorr, gender: curGender };
+  }
+
+  function fillForm(inp) {
+    $("nameInput").value = inp.name || "예시";
+    $("yearInput").value = inp.y;
+    $("monthInput").value = inp.m;
+    $("dayInput").value = inp.d;
+    $("hourInput").value = inp.hourVal ?? -1;
+    $("solarCorrInput").checked = inp.solarCorr !== false;
+    setCal(inp.cal || "solar");
+    setGender(inp.gender || "M");
+  }
+
+  function showNote(msg, isErr = false) {
+    const el = $("formNote");
+    el.textContent = msg;
+    el.classList.toggle("error", isErr);
+  }
+
+  /* ── 렌더링 ── */
+  function pillarHTML(label, p, dayStem, isDay = false) {
+    if (!p) {
+      return `
+        <div class="pillar">
+          <div class="p-head">${label}</div>
+          <div class="p-sipsin">미상</div>
+          <div class="p-char el-none"><div class="p-hanja">?</div><div class="p-hangul">시간 미상</div><div class="p-el-tag">-</div></div>
+          <div class="p-char el-none"><div class="p-hanja">?</div><div class="p-hangul">-</div><div class="p-el-tag">-</div></div>
+          <div class="p-sipsin">-</div>
+          <div class="p-hidden">-</div>
+          <div class="p-stage">-</div>
+        </div>`;
+    }
+    const sEl = STEM_EL[p.stem], bEl = BRANCH_EL[p.branch];
+    const sSip = isDay ? "일간(나)" : getSipsin(dayStem, p.stem);
+    const bMain = HIDDEN[p.branch][HIDDEN[p.branch].length - 1];
+    const bSip = getSipsin(dayStem, bMain);
+    const hList = HIDDEN[p.branch].map(s => STEMS[s]).join("·");
+    const stg = getStage(dayStem, p.branch);
+    return `
+      <div class="pillar ${isDay ? "is-day" : ""}">
+        <div class="p-head">${label}</div>
+        <div class="p-sipsin">${sSip}</div>
+        <div class="p-char el-${EL_CLASS[sEl]}">
+          <div class="p-hanja">${STEMS_H[p.stem]}</div>
+          <div class="p-hangul">${STEMS[p.stem]}</div>
+          <div class="p-el-tag">${STEM_YIN[p.stem] ? "음" : "양"}${EL_NAME[sEl]}</div>
+        </div>
+        <div class="p-char el-${EL_CLASS[bEl]}">
+          <div class="p-hanja">${BRANCHES_H[p.branch]}</div>
+          <div class="p-hangul">${BRANCHES[p.branch]}</div>
+          <div class="p-el-tag">${EL_NAME[bEl]}</div>
+        </div>
+        <div class="p-sipsin">${bSip}</div>
+        <div class="p-hidden" title="지장간">${hList}</div>
+        <div class="p-stage">${stg}</div>
+      </div>`;
+  }
+
+  function renderResult(res) {
+    lastResult = res;
+    const dStem = res.day.stem;
+    const pad = n => String(n).padStart(2, "0");
+    const gTxt = res.input.gender === "M" ? "남성" : "여성";
+    const hLabel = res.hour ? HOUR_OPTIONS.find(o => o.val === res.input.hourVal).label.split(" ")[0] : "시간 모름";
+
+    // 1. 원국표
+    $("pillarSheet").innerHTML = `
+      <div class="profile-banner">
+        <div class="profile-name">${escapeHtml(res.input.name)}<span>${gTxt} · ${hLabel}</span></div>
+        <div class="zodiac-tag">${STEMS_H[res.year.stem]}${BRANCHES_H[res.year.branch]}년 · ${ZODIAC[res.year.branch]}띠</div>
+      </div>
+      <div class="cal-line">
+        양력 ${res.solar.y}년 ${res.solar.m}월 ${res.solar.d}일 &nbsp;|&nbsp;
+        음력 ${res.lunar.y}년 ${res.lunar.isLeap ? "윤" : ""}${res.lunar.m}월 ${res.lunar.d}일
+      </div>
+      <div class="pillars-grid">
+        ${pillarHTML("시주 (時)", res.hour, dStem)}
+        ${pillarHTML("일주 (日)", res.day, dStem, true)}
+        ${pillarHTML("월주 (月)", res.month, dStem)}
+        ${pillarHTML("년주 (年)", res.year, dStem)}
+      </div>
+      <div class="jeolgi-note">
+        기준 절기: 직전 <strong>${res.prevTerm.name}</strong>(${fmtKST(res.prevTerm.jd)}) · 다음 <strong>${res.nextTerm.name}</strong>(${fmtKST(res.nextTerm.jd)})<br>
+        ${res.hour ? "하단 두 줄은 지장간(초기·중기·본기)과 십이운성입니다." : "태어난 시간을 몰라 시주를 뺀 삼주(6글자) 기준으로 풀었습니다."}
+      </div>`;
+
+    // 2. 오행 균형
+    renderOhang(res);
+
+    // 3. 일간 & 일주 풀이
+    const dm = DAY_MASTER_INFO[dStem];
+    const p60 = PILLAR60_NOTE[res.day.idx];
+    const ySipsin = getSipsin(dStem, res.year.stem);
+    const mSipsin = getSipsin(dStem, res.month.stem);
+    $("readingSheet").innerHTML = `
+      <div class="sheet-head">
+        <h2>일간 · 일주 풀이</h2>
+        <span class="meta">${STEMS_H[dStem]}${BRANCHES_H[res.day.branch]}일주</span>
+      </div>
+      <div class="reading-block">
+        <div class="reading-title">${dm.title}</div>
+        <p class="reading-text">${dm.desc}</p>
+        <div class="trait-grid">
+          <div class="trait-box"><strong>강점</strong>${dm.strength}</div>
+          <div class="trait-box"><strong>주의할 점</strong>${dm.caution}</div>
+        </div>
+        <p class="reading-text" style="margin-top:8px;font-size:13.5px;color:var(--ink-muted);"><strong>균형 포인트:</strong> ${dm.balance}</p>
+      </div>
+      <div class="reading-block">
+        <div class="reading-title">일주 한 줄 · ${p60.split(":")[0]}</div>
+        <p class="reading-text">${p60.split(":")[1].trim()}</p>
+        <div class="trait-grid">
+          <div class="trait-box"><strong>사회 기운 (월간 ${STEMS[res.month.stem]})</strong>${mSipsin} · ${SIPSIN_SHORT[mSipsin]}</div>
+          <div class="trait-box"><strong>초년/기반 (년간 ${STEMS[res.year.stem]})</strong>${ySipsin} · ${SIPSIN_SHORT[ySipsin]}</div>
+        </div>
+      </div>`;
+
+    // 3-2. 주제별 풀이 (재물 · 애정/대인 · 일/명예 · 건강/컨디션)
+    renderThemes(res);
+
+    // 4. 대운 (탭해서 각 10년 흐름 풀이 보기)
+    const curYear = new Date().getFullYear();
+    const curAge = curYear - res.solar.y + 1; // 한국 세는나이 기준 대운 비교
+    const baseCounts = getBaseOhangCounts(res);
+    let curDaeunIdx = res.daeun.findIndex(d => curAge >= d.age && curAge <= d.endAge);
+    if (curDaeunIdx < 0) curDaeunIdx = 0;
+    let selectedDaeunIdx = curDaeunIdx;
+
+    const renderDaeunSection = () => {
+      const daeunHTML = res.daeun.map((d, i) => {
+        const isCur = curAge >= d.age && curAge <= d.endAge;
+        const isSel = i === selectedDaeunIdx;
+        const sip = getSipsin(dStem, d.stem);
+        return `
+          <button type="button" class="daeun-card ${isCur ? "current" : ""} ${isSel ? "selected" : ""}" data-daeun-idx="${i}">
+            <div class="d-age">${d.age}세${isCur ? "·현" : ""}</div>
+            <div class="d-gz">${STEMS_H[d.stem]}${BRANCHES_H[d.branch]}</div>
+            <div class="d-kr">${STEMS[d.stem]}${BRANCHES[d.branch]}</div>
+            <div class="d-sip">${sip}</div>
+          </button>`;
+      }).join("");
+
+      const sd = res.daeun[selectedDaeunIdx];
+      const sdSs = getSipsin(dStem, sd.stem);
+      const sdBMain = HIDDEN[sd.branch][HIDDEN[sd.branch].length - 1];
+      const sdBs = getSipsin(dStem, sdBMain);
+      const sdRel = getBranchRelation(res.day.branch, sd.branch);
+      const sdFull = makeSeunFullReading(sd.year, sd.stem, sd.branch, sdSs, sdBs, sdRel, baseCounts);
+      const isCurSel = curAge >= sd.age && curAge <= sd.endAge;
+
+      $("daeunSheet").innerHTML = `
+        <div class="sheet-head">
+          <h2>대운 (10년 흐름)</h2>
+          <span class="meta">${res.forward ? "순행" : "역행"} · 대운수 ${res.daeunStartAge}</span>
+        </div>
+        <div class="daeun-strip">${daeunHTML}</div>
+        <div class="daeun-detail">
+          <div class="daeun-detail-head">
+            <div class="daeun-detail-title">${sd.age}~${sd.endAge}세 · ${STEMS_H[sd.stem]}${BRANCHES_H[sd.branch]}(${STEMS[sd.stem]}${BRANCHES[sd.branch]}) 대운${isCurSel ? " · 현재" : ""}</div>
+            <div class="daeun-detail-meta">${sd.year}~${sd.year + 9}년 · ${sdSs}/${sdBs} · 일지 ${sdRel.name}</div>
+          </div>
+          <div>${sdFull.summary}</div>
+          <div style="margin-top:5px;font-size:12.5px;color:var(--ink-muted);"><strong>핵심:</strong> ${sdFull.tip}</div>
+        </div>
+        <div class="jeolgi-note">칸을 눌러 다른 10년 흐름도 바로 확인해 보세요. (붉은 테두리 = 현재 ${curYear}년, 약 ${curAge}세)</div>`;
+
+      $("daeunSheet").querySelectorAll("[data-daeun-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedDaeunIdx = parseInt(btn.dataset.daeunIdx, 10);
+          renderDaeunSection();
+        });
+      });
+    };
+    renderDaeunSection();
+
+    // 5. 세운 (2026 병오, 2027 정미 종합풀이)
+    const years = [2026, 2027];
+    const seunHTML = years.map(yr => {
+      const idx = getYearGanzhiIdx(yr);
+      const s = idx % 10, b = idx % 12;
+      const ss = getSipsin(dStem, s);
+      const bMain = HIDDEN[b][HIDDEN[b].length - 1];
+      const bs = getSipsin(dStem, bMain);
+      const rel = getBranchRelation(res.day.branch, b);
+      const full = makeSeunFullReading(yr, s, b, ss, bs, rel, baseCounts);
+      return `
+        <div class="seun-card">
+          <div class="seun-head">
+            <div class="seun-year">${yr}년 세운 (${ZODIAC[b]}띠 해)</div>
+            <div class="seun-gz">${STEMS_H[s]}${BRANCHES_H[b]} · ${STEMS[s]}${BRANCHES[b]}</div>
+          </div>
+          <div class="seun-tags">
+            <span class="seun-tag">천간 ${ss}</span>
+            <span class="seun-tag">지지 ${bs}</span>
+            <span class="seun-tag">일지 ${BRANCHES[res.day.branch]}·${BRANCHES[b]} ${rel.name}</span>
+          </div>
+          <div class="seun-desc">${full.summary}</div>
+          <div class="seun-tip"><strong>종합 포인트:</strong> ${full.tip}</div>
+        </div>`;
+    }).join("");
+
+    $("seunSheet").innerHTML = `
+      <div class="sheet-head">
+        <h2>2026 · 2027년 세운 종합풀이</h2>
+        <span class="meta">병오년 · 정미년</span>
+      </div>
+      <div class="seun-grid">${seunHTML}</div>`;
+
+    // 6. 월별 운세 (1~12월, 2027/2026 전환)
+    let activeMonthYear = 2027;
+    const renderMonthSection = () => {
+      const now = new Date();
+      const nowY = now.getFullYear(), nowM = now.getMonth() + 1;
+      // 각 양력 월(1~12)의 대표 절기 월건 (1월=소한 후 축월, 직전 연도 연주 기준)
+      const monthHTML = [];
+      for (let m = 1; m <= 12; m++) {
+        const refYear = m === 1 ? activeMonthYear - 1 : activeMonthYear;
+        const yIdx = getYearGanzhiIdx(refYear);
+        const yStem = yIdx % 10;
+        const mBranch = m % 12; // 1->1(축), 2->2(인), ..., 11->11(해), 12->0(자)
+        const mOffset = (mBranch - 2 + 12) % 12;
+        const mStem = (((yStem % 5) * 2 + 2) % 10 + mOffset) % 10;
+
+        const ss = getSipsin(dStem, mStem);
+        const bMain = HIDDEN[mBranch][HIDDEN[mBranch].length - 1];
+        const bs = getSipsin(dStem, bMain);
+        const rel = getBranchRelation(res.day.branch, mBranch);
+        const isNow = activeMonthYear === nowY && m === nowM;
+
+        const hint = makeMonthLine(ss, bs, rel);
+        const icons = getMonthThemeIcons(res, mStem, mBranch, ss, bs, rel);
+        monthHTML.push(`
+          <div class="month-item ${isNow ? "is-now" : ""}">
+            <div class="month-top">
+              <div class="month-label">${m}월${isNow ? " · 현" : ""}<span class="month-icons">${icons}</span></div>
+              <div class="month-gz">${STEMS_H[mStem]}${BRANCHES_H[mBranch]}(${STEMS[mStem]}${BRANCHES[mBranch]}) · ${ss}/${bs}</div>
+            </div>
+            <div class="month-desc">${hint}</div>
+          </div>`);
+      }
+
+      $("monthSheet").innerHTML = `
+        <div class="sheet-head">
+          <h2>월별 운세 (1~12월)</h2>
+          <div class="month-tabs" role="group" aria-label="월별 운세 연도 선택">
+            <button type="button" data-myear="2027" class="${activeMonthYear === 2027 ? "active" : ""}">2027년</button>
+            <button type="button" data-myear="2026" class="${activeMonthYear === 2026 ? "active" : ""}">2026년</button>
+          </div>
+        </div>
+        <div class="month-legend">💰 재물 · ❤️ 애정/대인 · 💼 일/명예 · 🌿 건강 챙김</div>
+        <div class="month-list">${monthHTML.join("")}</div>
+        <div class="jeolgi-note">각 달의 절기 입절(2월 입춘 · 3월 경칩 등) 이후 월건 기준으로 정리했습니다.</div>`;
+
+      $("monthSheet").querySelectorAll("[data-myear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMonthYear = parseInt(btn.dataset.myear, 10);
+          renderMonthSection();
+        });
+      });
+    };
+    renderMonthSection();
+  }
+
+  function getMonthThemeIcons(res, mStem, mBranch, ss, bs, rel) {
+    const out = [];
+    const has = (arr) => arr.includes(ss) || arr.includes(bs);
+    // 💰 재물: 편재/정재 또는 식신(생재)
+    if (has(["편재", "정재"])) out.push("💰");
+    // ❤️ 애정/대인: 육합 또는 남=재성/여=관성, 식신 소통
+    const partnerHit = res.input.gender === "M" ? has(["편재", "정재"]) : has(["편관", "정관"]);
+    if (rel.name.includes("육합") || (partnerHit && !out.includes("💰")) || (ss === "식신" && !rel.name.includes("충"))) out.push("❤️");
+    // 💼 일/명예: 정관/편관/정인
+    if (has(["정관", "편관", "정인"])) out.push("💼");
+    // 🌿 건강 챙김: 충·해·원진·편관(피로) 또는 부족한 오행 보완 달
+    const weakIdx = baseCountsCache(res);
+    if (rel.name.includes("충") || rel.name.includes("원진") || rel.name.includes("해") || ss === "편관" || STEM_EL[mStem] === weakIdx || BRANCH_EL[mBranch] === weakIdx) {
+      out.push("🌿");
+    }
+    if (out.length === 0) out.push("💼");
+    return out.join("");
+  }
+
+  function baseCountsCache(res) {
+    const ec = getBaseOhangCounts(res);
+    return ec.indexOf(Math.min(...ec));
+  }
+
+  function makeMonthLine(ss, bs, rel) {
+    const shortMap = {
+      "비견": "내 기준대로 주도권 잡기 좋은 달",
+      "겁재": "지출·인간관계 선 지키기가 중요한 달",
+      "식신": "아이디어·표현·즐거움이 살아나는 달",
+      "상관": "변화·개선 시도로 답답함을 푸는 달",
+      "편재": "활동·교류·기회가 바깥에서 들어오는 달",
+      "정재": "예산 정리·저축·실속 챙기기 좋은 달",
+      "편관": "일정과 체력 안배를 챙기며 책임 다하는 달",
+      "정관": "신뢰·약속·절차가 매끄럽게 정돈되는 달",
+      "편인": "생각 정리·공부·기획에 몰입하기 좋은 달",
+      "정인": "주변 도움·휴식·문서 운이 받쳐 주는 달"
+    };
+    let tail = "";
+    if (rel.name.includes("충")) tail = " (일정·환경 변동 주의)";
+    else if (rel.name.includes("육합")) tail = " (협업·인연 기운 좋음)";
+    else if (rel.name.includes("파")) tail = " (세부 일정 조율 필요)";
+    else if (rel.name.includes("원진") || rel.name.includes("해")) tail = " (말·감정 거리 조절)";
+    return `${shortMap[ss] || "차분히 흐름 타기 좋은 달"} · ${SIPSIN_SHORT[bs]}${tail}.`;
+  }
+
+  function getBaseOhangCounts(res) {
+    const counts = [0, 0, 0, 0, 0];
+    const pillars = [res.year, res.month, res.day].concat(res.hour ? [res.hour] : []);
+    pillars.forEach(p => {
+      counts[STEM_EL[p.stem]] += 1;
+      counts[BRANCH_EL[p.branch]] += 1;
+    });
+    return counts;
+  }
+
+  function getBranchRelation(dayB, targetB) {
+    const pair = [dayB, targetB].sort((a, b) => a - b).join(",");
+    const YUKHAP = new Set(["0,1","2,11","3,10","4,9","5,8","6,7"]);
+    const CHUNG = (Math.abs(dayB - targetB) === 6);
+    const WONJIN = new Set(["0,7","1,6","2,9","3,8","4,11","5,10"]);
+    const PA = new Set(["0,9","1,4","2,11","3,6","5,8","7,10"]);
+    const HAE = new Set(["0,7","1,6","2,5","3,4","8,11","9,10"]);
+    if (dayB === targetB) return { name: "비화(같은기운)", note: "나만의 중심과 고집이 또렷해지는 해입니다." };
+    if (CHUNG) return { name: "충(변동)", note: "환경·생활·관계에서 이동이나 전환수가 생기기 쉬워 유연하게 대처하면 기회가 됩니다." };
+    if (YUKHAP.has(pair)) return { name: "육합(결속)", note: "사람·협업·문서·인연이 자연스럽게 이어지고 합을 이루기 좋은 해입니다." };
+    if (WONJIN.has(pair) && HAE.has(pair)) return { name: "원진·해", note: "가까운 사이일수록 말의 오해나 서운함을 줄이고 거리 조절을 잘하면 무난합니다." };
+    if (PA.has(pair)) return { name: "파(조율)", note: "세부 계획이나 일정이 한 번씩 어긋날 수 있어 미리 여유를 두고 조율하면 좋습니다." };
+    if (HAE.has(pair)) return { name: "해(주의)", note: "작은 오해나 피로 누적을 챙기면서 천천히 풀어가기 좋은 해입니다." };
+    return { name: "평온", note: "큰 충돌 없이 차분하게 본래 페이스를 이어가기 좋은 흐름입니다." };
+  }
+
+  function getSipsinCounts(res) {
+    const map = { "비견":0,"겁재":0,"식신":0,"상관":0,"편재":0,"정재":0,"편관":0,"정관":0,"편인":0,"정인":0 };
+    const dStem = res.day.stem;
+    const pillars = [res.year, res.month, res.day].concat(res.hour ? [res.hour] : []);
+    pillars.forEach(p => {
+      if (p !== res.day) map[getSipsin(dStem, p.stem)] += 1;
+      const bMain = HIDDEN[p.branch][HIDDEN[p.branch].length - 1];
+      map[getSipsin(dStem, bMain)] += 1;
+    });
+    return map;
+  }
+
+  function renderThemes(res) {
+    const sc = getSipsinCounts(res);
+    const ec = getBaseOhangCounts(res);
+    const jae = sc["편재"] + sc["정재"];
+    const gwan = sc["편관"] + sc["정관"];
+    const sik = sc["식신"] + sc["상관"];
+    const inS = sc["편인"] + sc["정인"];
+    const bi = sc["비견"] + sc["겁재"];
+
+    // 재물
+    let moneyBadge = "실속 축적형";
+    let moneyText = "";
+    if (jae >= 2 && sik >= 1) {
+      moneyBadge = "순환·증식형";
+      moneyText = "재성과 식상이 함께 살아 있어 내 재능·아이디어·말솜씨로 수입을 만들어 내는 힘이 좋습니다. 단기 한 방보다 꾸준히 굴려 키우는 구조가 잘 맞습니다.";
+    } else if (sc["정재"] > sc["편재"]) {
+      moneyBadge = "안정 관리형";
+      moneyText = "정재 기질이 앞서 계획적으로 모으고 지키는 감각이 탄탄합니다. 변동성이 큰 투자보다는 확실한 현금흐름과 실속 자산을 쌓을 때 빛납니다.";
+    } else if (sc["편재"] > 0) {
+      moneyBadge = "활동·기회형";
+      moneyText = "편재 기운이 있어 활동 반경을 넓힐수록 재물 기회가 따라옵니다. 다만 흥분해서 큰돈을 쓰거나 지인 보증·충동 지출은 한 번 더 걸러 보는 편이 안전합니다.";
+    } else if (sik >= 2) {
+      moneyBadge = "재능 수익형";
+      moneyText = "돈 자체를 쫓기보다 좋아하는 일·콘텐츠·전문성을 파고들면 뒤따라 재물이 붙는 사주입니다. 수익 구조와 마감 관리를 곁들이면 안정감이 크게 올라갑니다.";
+    } else {
+      moneyBadge = "신중 관리형";
+      moneyText = "큰 모험보다 안전하게 지출 구조를 점검하고 고정 수입을 지킬 때 편안합니다. 주변 분위기에 휩쓸리기보다 나만의 예산 원칙을 정해 두면 좋습니다.";
+    }
+
+    // 애정 · 대인
+    let loveBadge = "신뢰·진심형";
+    let loveText = "";
+    if (res.input.gender === "M" && jae >= 2) {
+      loveBadge = "인기·교류형";
+      loveText = "상대를 살피고 챙기는 센스가 있어 인연과 모임이 끊이지 않습니다. 한 번 마음을 주면 오래 챙기지만, 바쁠수록 가까운 사람에게 솔직한 표현을 자주 해 주면 관계가 더 깊어집니다.";
+    } else if (res.input.gender === "F" && gwan >= 2) {
+      loveBadge = "존중·원칙형";
+      loveText = "관계에서 예의와 책임감을 중요하게 여기고 믿음직한 상대를 선호합니다. 혼자 감당하며 속으로 삭이기보다 서운한 점을 부드럽게 말로 풀어내면 편안해집니다.";
+    } else if (sik >= 2) {
+      loveBadge = "다정·소통형";
+      loveText = "말이 통하고 유머 코드가 맞는 사람과 있을 때 행복감이 큽니다. 솔직하고 직관적인 표현이 매력인 만큼, 가끔은 한 박자 늦춰 상대 이야기를 들어 주면 관계 운이 크게 트입니다.";
+    } else if (inS >= 2) {
+      loveBadge = "깊이·공감형";
+      loveText = "피상적인 넓은 관계보다 마음이 통하는 소수와 오래 가는 인연을 소중히 여깁니다. 혼자만의 충전 시간이 꼭 필요한 타입이라, 서로의 여백을 존중해 주는 만남이 잘 맞습니다.";
+    } else if (bi >= 2) {
+      loveBadge = "동료·평등형";
+      loveText = "친구처럼 편안하고 서로의 독립성을 지켜 주는 관계에서 빛납니다. 자존심 대결만 살짝 내려놓으면 오래도록 든든한 동반자 운을 누리기 좋습니다.";
+    } else {
+      loveBadge = "담백·꾸준형";
+      loveText = "화려한 밀당보다 한결같이 곁을 지켜 주는 사람과 궁합이 좋습니다. 작은 안부나 따뜻한 말 한마디가 인연을 단단하게 묶어 주는 열쇠가 됩니다.";
+    }
+
+    // 일 · 명예
+    let workBadge = "균형 실무형";
+    let workText = "";
+    if (gwan >= 2 && inS >= 1) {
+      workBadge = "신뢰·관리형";
+      workText = "조직·제도·약속된 기준 안에서 역량을 발휘하는 힘이 탄탄합니다. 책임이 커질수록 오히려 집중력이 올라가고, 문서·기획·조율 분야에서 두각을 나타내기 쉽습니다.";
+    } else if (sik >= 1 && inS >= 1) {
+      workBadge = "기획·콘텐츠형";
+      workText = "생각을 정리해 말·글·결과물로 풀어내는 능력이 돋보입니다. 배운 것을 자기만의 시선으로 다시 써내는 작업, 브랜딩·교육·저술 활동과 잘 맞습니다.";
+    } else if (bi >= 2) {
+      workBadge = "주도·독립형";
+      workText = "남이 시키는 틀보다 스스로 판단하고 움직일 수 있는 영역에서 성과가 큽니다. 협업할 때도 역할 경계를 명확히 해 두면 스트레스가 훨씬 줄어듭니다.";
+    } else if (gwan >= 1) {
+      workBadge = "원칙·책임형";
+      workText = "맡은 일은 끝까지 마무리하려는 성실함이 주변의 신뢰를 부릅니다. 규칙이 분명한 환경에서 꾸준히 내공을 쌓아 장기적인 평판을 얻는 타입입니다.";
+    } else {
+      workBadge = "유연·탐구형";
+      workText = "한 가지 틀에 갇히기보다 다양한 시도를 통해 본인에게 맞는 무대를 찾는 과정이 강점입니다. 꾸준히 기록하고 남기는 습관이 큰 자산이 됩니다.";
+    }
+
+    // 건강 · 컨디션 (전통 오행 참고)
+    const weakIdx = ec.indexOf(Math.min(...ec));
+    const maxIdx = ec.indexOf(Math.max(...ec));
+    const weakOrgans = [
+      "간·눈·근육 피로 (스트레칭과 수면 관리)",
+      "심장·혈압·체온·수면 리듬 (과로와 야식 조절)",
+      "위장·소화기·피로 누적 (규칙적 식사와 걷기)",
+      "호흡기·피부·목 컨디션 (환기와 보습)",
+      "신장·수분·허리·하체 순환 (충분한 수분 섭취와 보온)"
+    ];
+    const healthBadge = `${EL_NAME[weakIdx]} 기운 보완`;
+    const healthText = `오행상 상대적으로 적은 ${EL_NAME[weakIdx]}(${EL_HANJA[weakIdx]}) 기운과 관련해 전통 명리에서는 ${weakOrgans[weakIdx]} 쪽을 평소 챙기길 권합니다. 가장 강한 ${EL_NAME[maxIdx]}(${EL_HANJA[maxIdx]}) 기운이 치우치지 않게 틈틈이 휴식으로 균형을 잡아 주세요.`;
+
+    const cards = [
+      { title: "💰 재물운", badge: moneyBadge, text: moneyText },
+      { title: "❤️ 애정 · 대인운", badge: loveBadge, text: loveText },
+      { title: "💼 일 · 명예운", badge: workBadge, text: workText },
+      { title: "🌿 건강 · 컨디션", badge: healthBadge, text: healthText }
+    ];
+
+    $("themeSheet").innerHTML = `
+      <div class="sheet-head">
+        <h2>주제별 사주 풀이</h2>
+        <span class="meta">십신 · 오행 기준</span>
+      </div>
+      <div class="theme-grid">
+        ${cards.map(c => `
+          <div class="theme-card">
+            <div class="theme-head">
+              <div class="theme-title">${c.title}</div>
+              <div class="theme-badge">${c.badge}</div>
+            </div>
+            <p class="theme-text">${c.text}</p>
+          </div>
+        `).join("")}
+      </div>`;
+  }
+
+  function makeSeunFullReading(yr, s, b, ss, bs, rel, counts) {
+    const stemEl = STEM_EL[s], branchEl = BRANCH_EL[b];
+    const stemFlow = {
+      "비견": "주도권과 독립심이 살아나 내가 중심이 되어 방향을 정하기 좋습니다.",
+      "겁재": "경쟁과 협업 변수가 함께 들어와 재물·인맥의 선을 분명히 지키는 것이 핵심입니다.",
+      "식신": "꾸준한 재능 발휘와 결과물이 자연스레 쌓이고, 표현·창작·먹복 기운이 부드럽게 열립니다.",
+      "상관": "변화와 새로운 시도를 향한 욕구가 강해지며, 말과 글로 존재감을 드러내기 좋은 해입니다.",
+      "편재": "활동 무대가 넓어지고 바깥 기회와 재물 흐름이 활발하게 움직이는 시기입니다.",
+      "정재": "성실한 관리와 안정적인 수입·자산 지키기에 유리해 실속을 챙기기 좋습니다.",
+      "편관": "맡는 역할과 책임이 커져 긴장감은 있으나, 정면으로 넘어서면 위상이 크게 오릅니다.",
+      "정관": "질서와 명예, 주변의 신뢰가 안정적으로 자리 잡으며 순리대로 풀리기 좋은 해입니다.",
+      "편인": "깊은 사색과 남다른 통찰이 돋보여 전문 공부·기획·글쓰기에 큰 힘이 실립니다.",
+      "정인": "문서·자격·조력자의 도움이 든든하게 받쳐 주어 안정을 다지기 좋은 시기입니다."
+    }[ss];
+
+    const branchFlow = {
+      "비견": "생활 기반이 단단해지며 내 방식대로 밀고 나가는 힘이 강합니다.",
+      "겁재": "지출이나 공동 일의 변수를 꼼꼼히 관리하면 손해를 줄일 수 있습니다.",
+      "식신": "마음의 여유와 취미·일상 만족도가 올라가고 꾸준히 쌓아 온 일이 열매를 맺기 쉽습니다.",
+      "상관": "기존 틀을 손보거나 새로운 방식에 도전하는 흐름이 실생활에서 이어집니다.",
+      "편재": "움직임이 많아지고 다양한 사람을 만나며 실질적 성과를 노리기 좋습니다.",
+      "정재": "살림·예산·일과를 차근차근 정리해 내실을 다지기 딱 좋은 해입니다.",
+      "편관": "체력과 컨디션 배분이 중요해 무리한 일정보다는 우선순위를 추려 가는 게 유리합니다.",
+      "정관": "사회적 평가나 공적 일, 약속된 절차들이 매끄럽게 정돈되기 쉽습니다.",
+      "편인": "혼자 정리하고 깊게 고민하는 시간이 쌓여 다음 도약의 아이디어가 됩니다.",
+      "정인": "주변의 지지와 배움, 휴식 운이 뒷받침되어 에너지를 회복하기 좋습니다."
+    }[bs];
+
+    const needStem = counts[stemEl] === 0;
+    const needBranch = counts[branchEl] === 0;
+    let ohangNote = "";
+    if (needStem || needBranch) {
+      const filled = [...new Set([needStem ? EL_NAME[stemEl] : null, needBranch ? EL_NAME[branchEl] : null].filter(Boolean))];
+      ohangNote = `원국에 부족했던 ${filled.join("·")} 기운이 보충돼 균형이 살아납니다.`;
+    } else if (counts[stemEl] >= 2 && counts[branchEl] >= 2) {
+      ohangNote = `이미 넉넉한 ${EL_NAME[stemEl]}·${EL_NAME[branchEl]} 기운이 더해져 과열되지 않도록 속도 조절이 필요합니다.`;
+    } else {
+      ohangNote = `${EL_NAME[stemEl]}·${EL_NAME[branchEl]} 기운이 무난하게 어우러지며 ${yr === 2026 ? "열정과 추진력" : "조율과 내실"}이 부각됩니다.`;
+    }
+
+    return {
+      summary: `${stemFlow} 현실면에서도 ${branchFlow} ${rel.note}`,
+      tip: `${ohangNote}`
+    };
+  }
+
+  function renderOhang(res) {
+    const counts = [0, 0, 0, 0, 0];
+    const pillars = [res.year, res.month, res.day].concat(res.hour ? [res.hour] : []);
+    pillars.forEach(p => {
+      counts[STEM_EL[p.stem]] += 1;
+      if (useWeighted) {
+        const hs = HIDDEN[p.branch], ws = HIDDEN_W[p.branch];
+        hs.forEach((st, i) => { counts[STEM_EL[st]] += ws[i]; });
+      } else {
+        counts[BRANCH_EL[p.branch]] += 1;
+      }
+    });
+    const total = counts.reduce((a, b) => a + b, 0) || 1;
+    const maxV = Math.max(...counts);
+    const minV = Math.min(...counts);
+    const strongEls = EL_NAME.filter((_, i) => counts[i] === maxV);
+    const weakEls = EL_NAME.filter((_, i) => counts[i] === minV);
+    const missingEls = EL_NAME.filter((_, i) => counts[i] < 0.01);
+
+    const barsHTML = EL_NAME.map((nm, i) => {
+      const pct = Math.round((counts[i] / total) * 100);
+      const valTxt = useWeighted ? `${counts[i].toFixed(1)}` : `${counts[i]}자`;
+      return `
+        <div class="ohang-row">
+          <div class="ohang-label" style="color:var(--${EL_CLASS[i]})">${nm}(${EL_HANJA[i]})</div>
+          <div class="ohang-track"><div class="ohang-fill fill-${EL_CLASS[i]}" style="width:${pct}%"></div></div>
+          <div class="ohang-val">${valTxt} · ${pct}%</div>
+        </div>`;
+    }).join("");
+
+    let sumTxt = `가장 강한 기운은 <strong>${strongEls.join("·")}</strong>입니다. `;
+    if (missingEls.length > 0) {
+      sumTxt += `원국에 <strong>${missingEls.join("·")}</strong>이(가) 비어 있어 대운·세운이나 생활 습관에서 보완하면 좋습니다.`;
+    } else {
+      sumTxt += `오행이 고루 갖춰져 있고, 상대적으로 적은 기운은 <strong>${weakEls.join("·")}</strong>입니다.`;
+    }
+
+    $("ohangSheet").innerHTML = `
+      <div class="sheet-head">
+        <h2>오행 균형</h2>
+        <button type="button" class="toggle-inline ${useWeighted ? "active" : ""}" id="weightToggle">
+          ${useWeighted ? "지장간 가중 ON" : "기본 글자 수"}
+        </button>
+      </div>
+      <div class="ohang-bars">${barsHTML}</div>
+      <div class="ohang-summary">${sumTxt}</div>`;
+
+    $("weightToggle").addEventListener("click", () => {
+      useWeighted = !useWeighted;
+      renderOhang(res);
+    });
+  }
+
+  function makeSeunLine(ss, bs) {
+    const map = {
+      "비견": "주도권이 강해지고 나만의 속도로 움직이는 해",
+      "겁재": "사람·경쟁·협력 변수가 커져 기준 관리가 중요한 해",
+      "식신": "아이디어와 꾸준한 결과물이 자연스레 쌓이는 해",
+      "상관": "변화·표현 욕구가 커져 새 시도를 하게 되는 해",
+      "편재": "활동 반경이 넓어지고 외부 기회·재물 흐름이 활발한 해",
+      "정재": "안정적 수입·관리와 실속 챙기기에 유리한 해",
+      "편관": "역할과 책임이 커지지만 돌파하면 위상이 오르는 해",
+      "정관": "질서·명예·평판이 안정되고 순리를 따르기 좋은 해",
+      "편인": "깊은 사색·전문 공부·독특한 통찰이 빛나는 해",
+      "정인": "도움과 문서·자격·배움의 기운이 든든히 받쳐 주는 해"
+    };
+    return map[ss] || map[bs] || "흐름을 차분히 살피며 나아가기 좋은 해";
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+  /* ── 저장함 관리 (항목별 개별 키) ── */
+  function listSaved() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(STORE_PREFIX)) {
+        try {
+          items.push({ key: k, data: JSON.parse(localStorage.getItem(k)) });
+        } catch {}
+      }
+    }
+    items.sort((a, b) => (b.data.savedAt || 0) - (a.data.savedAt || 0));
+    return items;
+  }
+
+  function renderSaved() {
+    const items = listSaved();
+    $("savedCount").textContent = `${items.length}명`;
+    const box = $("savedList");
+    if (items.length === 0) {
+      box.innerHTML = `<div class="empty-saved">가족이나 지인 생년월일을 넣고 ‘저장’을 누르면 여기에 모여요.</div>`;
+      return;
+    }
+    box.innerHTML = items.map(({ key, data }) => {
+      const calTxt = data.cal === "solar" ? "양력" : (data.cal === "lunar_leap" ? "윤달" : "음력");
+      const hTxt = data.hourVal >= 0 ? HOUR_OPTIONS.find(o => o.val === data.hourVal).label.split(" ")[0] : "시간미상";
+      const isDel = pendingDeleteKey === key;
+      return `
+        <div class="saved-item">
+          <button type="button" class="saved-load" data-load="${escapeHtml(key)}">
+            <strong>${escapeHtml(data.name)} · ${data.gender === "M" ? "남" : "여"}</strong>
+            <span>${calTxt} ${data.y}.${data.m}.${data.d} · ${hTxt}</span>
+          </button>
+          <button type="button" class="saved-del ${isDel ? "confirm" : ""}" data-del="${escapeHtml(key)}">${isDel ? "삭제?" : "삭제"}</button>
+        </div>`;
+    }).join("");
+
+    box.querySelectorAll("[data-load]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pendingDeleteKey = null;
+        const raw = localStorage.getItem(btn.dataset.load);
+        if (!raw) return;
+        const inp = JSON.parse(raw);
+        fillForm(inp);
+        const res = calcSaju(inp);
+        if (!res.error) {
+          renderResult(res);
+          localStorage.setItem(LAST_KEY, JSON.stringify(inp));
+          showNote(`${inp.name}님 사주를 불러왔어요.`);
+          if (window.innerWidth < 820) $("pillarSheet").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        renderSaved();
+      });
+    });
+
+    box.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.del;
+        if (pendingDeleteKey === k) {
+          localStorage.removeItem(k);
+          pendingDeleteKey = null;
+          showNote("저장 목록에서 삭제했어요.");
+        } else {
+          pendingDeleteKey = k;
+        }
+        renderSaved();
+      });
+    });
+  }
+
+  /* ── 이벤트 연결 ── */
+  function bindEvents() {
+    document.querySelectorAll("[data-cal]").forEach(b => b.addEventListener("click", () => setCal(b.dataset.cal)));
+    document.querySelectorAll("[data-gender]").forEach(b => b.addEventListener("click", () => setGender(b.dataset.gender)));
+
+    $("calcBtn").addEventListener("click", () => {
+      const inp = readInput();
+      if (inp.error) { showNote(inp.error, true); return; }
+      const res = calcSaju(inp);
+      if (res.error) { showNote(res.error, true); return; }
+      renderResult(res);
+      localStorage.setItem(LAST_KEY, JSON.stringify(inp));
+      showNote("만세력을 다시 계산했어요.");
+      if (window.innerWidth < 820) $("pillarSheet").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("saveBtn").addEventListener("click", () => {
+      const inp = readInput();
+      if (inp.error) { showNote(inp.error, true); return; }
+      const res = calcSaju(inp);
+      if (res.error) { showNote(res.error, true); return; }
+      renderResult(res);
+      const id = `${inp.name}_${inp.cal}_${inp.y}${inp.m}${inp.d}_${inp.hourVal}_${inp.gender}`.replace(/\s+/g, "_");
+      localStorage.setItem(STORE_PREFIX + id, JSON.stringify({ ...inp, savedAt: Date.now() }));
+      localStorage.setItem(LAST_KEY, JSON.stringify(inp));
+      renderSaved();
+      showNote(`${inp.name}님 사주를 저장했어요.`);
+    });
+  }
+
+  /* ── 초기 실행 (로드 시 localStorage 덮어쓰지 않음) ── */
+  initSelects();
+  renderTodayPill();
+  bindEvents();
+
+  let initial = { name: "예시", cal: "solar", y: 1990, m: 5, d: 15, hourVal: -1, solarCorr: true, gender: "M" };
+  try {
+    const savedLast = localStorage.getItem(LAST_KEY);
+    if (savedLast) initial = JSON.parse(savedLast);
+  } catch {}
+  fillForm(initial);
+  const firstRes = calcSaju(initial);
+  if (!firstRes.error) renderResult(firstRes);
+  renderSaved();
+})();
+</script>
+</body>
+</html>
